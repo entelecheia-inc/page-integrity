@@ -1,0 +1,12 @@
+{
+  "name": "page-trust-demo",
+  "private": true,
+  "description": "Page integrity demo: writer, client, and witness",
+  "devDependencies": {
+    "supertest": "^7.1.4"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  }
+}
