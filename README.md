@@ -1,14 +1,16 @@
-# page-trust-demo
+# page-integrity
 
-A small implementation of the page-integrity scheme: a Python writer for `integrity.log`, a Node client that checks a URL, and bash tests that generate the log on the fly.
+A small implementation of the page-integrity scheme: a Python writer for `integrity.log`, a Node client that checks a URL, an Express + MongoDB witness server, and tests that generate the log on the fly.
 
-The original article is in the sibling Entelecheia website repo:
+This repository is public at [github.com/entelecheia-inc/page-integrity](https://github.com/entelecheia-inc/page-integrity).
+
+The original article is the source of truth for the design:
 
 ```text
 ../entelecheia-website/content/engineering/page-integrity.md
 ```
 
-That file is the source of truth for the design. This demo will lag while the format is still changing.
+This demo will lag while the format is still changing.
 
 ## Tests
 
@@ -27,7 +29,15 @@ That creates `.venv` if needed, installs Python and Node packages, then runs bot
 
 `integrity-tests` are the bash scripts in `tests/`. They generate an `integrity.log` and call the Node client against fixture files. They do not start MongoDB or Express; each writes a simulated witness record and turns it into JSON with `witness/format.js`.
 
-`witness-tests` are Node unit tests in `witness-tests/`. They drive the Express app with `supertest` and an in-memory store.
+`witness-tests` are Node unit tests in `witness-tests/`. They drive the Express witness with `supertest` and an in-memory store. They do not start MongoDB.
+
+The witness server itself is `witness/server.js`. It stores birthdays, sublog hashes, and checkpoints in MongoDB (`page_trust_witness` by default). Tests never start it; to run it against a local MongoDB:
+
+```bash
+node witness/server.js
+```
+
+It listens on port 8787 unless `PORT` is set. `MONGODB_URI` and `MONGODB_DB` override the database connection.
 
 To run one integrity test, pass its name or path:
 

@@ -1,5 +1,5 @@
 {
-  "name": "page-trust-demo",
+  "name": "page-integrity",
   "private": true,
   "description": "Page integrity demo: writer, client, and witness",
   "devDependencies": {
