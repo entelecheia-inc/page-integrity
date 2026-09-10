@@ -6,11 +6,7 @@ This repository is public at [github.com/entelecheia-inc/page-integrity](https:/
 
 The original article is the source of truth for the design:
 
-```text
-../entelecheia-website/content/engineering/page-integrity.md
-```
-
-This demo will lag while the format is still changing.
+https://entelecheia.io/engineering/page-integrity
 
 ## Tests
 
